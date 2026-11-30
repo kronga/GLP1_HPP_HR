@@ -1,0 +1,11 @@
+[project]
+name = "hpp-hr"
+version = "1.0.0"
+description = "Heart rate at rest and during sleep after semaglutide initiation: analysis code"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["hpp_hr", "hpp_hr.matching_stats"]
+
+[tool.setuptools.package-data]
+hpp_hr = ["style.mplstyle"]
