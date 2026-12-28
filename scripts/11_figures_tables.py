@@ -192,8 +192,20 @@ def load() -> dict[str, pd.DataFrame]:
             "night_versus_day", "per_second_did", "per_second_vs_visit_means",
             "night_reliability")},
     })
+    data["sleepcheck_apnoea_did"] = with_main_intervals(data["sleepcheck_apnoea_did"],
+                                                        data["primary"])
     check_design_main_match(data)
     return data
+
+
+def with_main_intervals(apnoea: pd.DataFrame, primary: pd.DataFrame) -> pd.DataFrame:
+    """Script 14 bootstrapped the apnoea DiD again with its own seed; the paper quotes one
+    interval per estimate, that of the main analysis."""
+    main = primary[primary.modality.eq("sleep")].set_index("measurement").loc[apnoea.measurement]
+    if not (np.allclose(apnoea.effect, main.effect, atol=1e-9)
+            and np.array_equal(apnoea.n_pairs, main.n_pairs)):
+        raise AssertionError("script 14 apnoea DiD differs from the main analysis")
+    return apnoea.assign(ci_low=main.ci_low.to_numpy(), ci_high=main.ci_high.to_numpy())
 
 
 def check_design_main_match(data: dict) -> None:

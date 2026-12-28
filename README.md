@@ -21,6 +21,7 @@ info@pheno.ai). The code reads one input folder, given by `HPP_DATA_DIR`:
 | Path in `HPP_DATA_DIR` | Contents |
 |---|---|
 | `pheno_snapshot/` | HPP phenotype snapshot: one folder per dataset/table with `df.parquet` and `df_metadata.parquet` (sleep, anthropometrics, blood pressure, ECG, DXA, retina, microbiome, and others) |
+| `pheno_snapshot/app_logs/medication_taking.csv` | Medication intake entries logged in the study app (drug name and time, no dose) |
 | `tables/medications/` | Medication reports with start dates (`df.pkl`, `df_metadata.pkl`, `df_columns_metadata.pkl`) |
 | `tables/dxa/` | DXA body composition |
 | `tables/lifestyle/` | Lifestyle questionnaire (numeric answers) |
@@ -69,6 +70,7 @@ runs, in order:
 | `scripts/12_revision_analyses.py` | Further post hoc analyses: visit timing around the start, pairs with a baseline visit at most 12 months before the start, baseline-adjusted DiD (ANCOVA), baseline outcomes of the ECG and statin matches, sleep heart rate with the heart-rate quality gate, per-protocol DiD for the remaining heart-rate and ECG outcomes |
 | `scripts/13_design_checks.py` | Post hoc design checks of the clinic pulse, ECG and sleep heart-rate estimates: calendar-time blocks, exclusion of heart-rate-modifying drugs, drug starts and stops between visits, refit-and-rematch bootstrap (local worker processes, `--workers`), later semaglutide initiators as controls, E-values, LDL cholesterol in a statin match on the blood-test panel |
 | `scripts/14_sleep_checks.py` | Post hoc sleep checks on the matched sleep pairs: apnoea by arm and apnoea-adjusted DiD, baseline sleep architecture, sleep versus daytime heart rate in the same pairs, per-second recordings (time of night, light and deep NREM, within-night REM minus NREM) and night-to-night reliability |
+| `scripts/15_app_intake_log.py` | Post hoc check against the study app's medication intake log: semaglutide logged around follow-up, before baseline or before the recorded start; GLP-1 drugs logged by controls; heart-rate estimates in confirmed pairs and without contradicted pairs |
 | `scripts/11_figures_tables.py` | Figures 1-3, Supplementary Figures S1-S2, Tables 1-2, Supplementary Tables S2-S9 and their source data, in `OUTPUT_DIR/paper/`; runs last |
 
 The rematched bootstraps in scripts 02 and 13 (500 replicates each) take the longest; the other
