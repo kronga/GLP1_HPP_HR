@@ -136,12 +136,15 @@ def grip_panel(core, cohort_builder) -> pd.DataFrame:
 
 
 def haemoglobin_panel(core, cohort_builder) -> pd.DataFrame:
-    frame = pd.read_csv(SNAPSHOT_CSV / "cbc" / "cbc" / "cbc.csv",
-                        usecols=["participant_id", "research_stage", "hgb"])
+    frame, meta = core.read_snapshot("cbc", "cbc", ["hgb"])
+    if "RegistrationCode" in frame.index.names:
+        participant = frame.index.get_level_values("RegistrationCode")
+    else:
+        participant = meta["RegistrationCode"]
     frame = frame.rename(columns={"hgb": HAEMOGLOBIN})
     frame.loc[~pd.to_numeric(frame[HAEMOGLOBIN], errors="coerce").between(5, 25),
               HAEMOGLOBIN] = np.nan
-    return long_panel(frame, frame.participant_id, frame.research_stage, [HAEMOGLOBIN],
+    return long_panel(frame, participant, meta["research_stage"], [HAEMOGLOBIN],
                       core, cohort_builder)
 
 
