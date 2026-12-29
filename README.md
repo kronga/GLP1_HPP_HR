@@ -88,4 +88,4 @@ analyses.
 
 ## License
 
-To be added.
+MIT; see `LICENSE`. The license covers the code, not the HPP data.
